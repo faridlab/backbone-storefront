@@ -260,6 +260,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "backbone-auditlog"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a56fb880d8b99cf3e6f015829e8063c1f0b8e9208d70ee041c2df8aaa83b98cd"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "axum",
+ "backbone-auth",
+ "backbone-core",
+ "backbone-messaging",
+ "backbone-orm",
+ "chrono",
+ "config",
+ "prost",
+ "prost-types",
+ "rust_decimal",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "sqlx",
+ "thiserror 1.0.69",
+ "tokio",
+ "tonic",
+ "tonic-build",
+ "tower 0.4.13",
+ "tower-http 0.5.2",
+ "tracing",
+ "tracing-subscriber",
+ "utoipa",
+ "uuid",
+ "validator",
+]
+
+[[package]]
 name = "backbone-auth"
 version = "3.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -454,7 +489,7 @@ dependencies = [
  "anyhow",
  "async-trait",
  "axum",
- "backbone-auditlog",
+ "backbone-auditlog 0.7.0",
  "backbone-auth",
  "backbone-core",
  "backbone-messaging",
@@ -554,9 +589,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-selling"
-version = "0.21.0"
+version = "0.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f0139c6195c0a53cfd100ab08229455ed2a29f48f0a748e8e2245d6733ae192"
+checksum = "e28ccb7f49c30e006dc69580c127cd08386bcff093e25f7bb35d3431d44c89d5"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -590,12 +625,12 @@ dependencies = [
 
 [[package]]
 name = "backbone-storefront"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "anyhow",
  "async-trait",
  "axum",
- "backbone-auditlog",
+ "backbone-auditlog 0.8.0",
  "backbone-auth",
  "backbone-core",
  "backbone-messaging",
@@ -628,14 +663,14 @@ dependencies = [
 
 [[package]]
 name = "backbone-website"
-version = "0.14.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "458fd6ccbd6c7826bcffb99487c930b4b1e0e433b59e1fad1e439073fce3dfcc"
+checksum = "cabb8dfda88d9c8f8c4d773e98c103573ead216c390fbf8da4c04042bdc1290e"
 dependencies = [
  "anyhow",
  "async-trait",
  "axum",
- "backbone-auditlog",
+ "backbone-auditlog 0.8.0",
  "backbone-auth",
  "backbone-core",
  "backbone-orm",
