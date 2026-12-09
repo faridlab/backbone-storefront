@@ -28,7 +28,7 @@ use uuid::Uuid;
 
 use backbone_orm::company_scope;
 
-use super::audit::{record_audit, record_audit_on_pool, ActorRef};
+use super::audit::{record_audit_on_pool, ActorRef};
 use super::availability_port::AvailabilityReadPort;
 use super::cart_service;
 use super::catalog_read_port::CatalogReadPort;

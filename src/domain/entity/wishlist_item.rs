@@ -1,18 +1,26 @@
+use super::AuditMetadata;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
-use super::AuditMetadata;
 
-/// Strongly-typed ID for WishlistItem
+/// Strongly-typed ID for `WishlistItem`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct WishlistItemId(pub Uuid);
 
 impl WishlistItemId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for WishlistItemId {
@@ -29,23 +37,31 @@ impl std::str::FromStr for WishlistItemId {
 }
 
 impl From<Uuid> for WishlistItemId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<WishlistItemId> for Uuid {
-    fn from(id: WishlistItemId) -> Self { id.0 }
+    fn from(id: WishlistItemId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for WishlistItemId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for WishlistItemId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WishlistItem {
     pub id: Uuid,
     pub website_id: Uuid,
@@ -55,17 +71,18 @@ pub struct WishlistItem {
     pub notify_on_stock: bool,
     pub contact_email: Option<String>,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl WishlistItem {
-    /// Create a builder for WishlistItem
+    /// Create a builder for `WishlistItem`
+    #[must_use]
     pub fn builder() -> WishlistItemBuilder {
         <WishlistItemBuilder as Default>::default()
     }
 
-    /// Create a new WishlistItem with required fields
+    /// Create a new `WishlistItem` with required fields
+    #[must_use]
     pub fn new(website_id: Uuid, visitor_id: Uuid, item_id: Uuid, notify_on_stock: bool) -> Self {
         Self {
             id: Uuid::new_v4(),
@@ -80,67 +97,78 @@ impl WishlistItem {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> WishlistItemId {
         WishlistItemId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the portal_user_id field (chainable)
+    /// Set the `portal_user_id` field (chainable)
+    #[must_use]
     pub fn with_portal_user_id(mut self, value: Uuid) -> Self {
         self.portal_user_id = Some(value);
         self
     }
 
-    /// Set the contact_email field (chainable)
+    /// Set the `contact_email` field (chainable)
+    #[must_use]
     pub fn with_contact_email(mut self, value: String) -> Self {
         self.contact_email = Some(value);
         self
@@ -155,28 +183,39 @@ impl WishlistItem {
         for (key, value) in fields {
             match key.as_str() {
                 "website_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.website_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.website_id = v;
+                    }
                 }
                 "visitor_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.visitor_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.visitor_id = v;
+                    }
                 }
                 "portal_user_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.portal_user_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.portal_user_id = v;
+                    }
                 }
                 "item_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.item_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.item_id = v;
+                    }
                 }
                 "notify_on_stock" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.notify_on_stock = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.notify_on_stock = v;
+                    }
                 }
                 "contact_email" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.contact_email = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.contact_email = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for WishlistItem {
@@ -196,8 +235,8 @@ impl backbone_core::PersistentEntity for WishlistItem {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -235,10 +274,10 @@ impl backbone_orm::EntityRepoMeta for WishlistItem {
     }
 }
 
-/// Builder for WishlistItem entity
+/// Builder for the `WishlistItem` entity
 ///
-/// Provides a fluent API for constructing WishlistItem instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `WishlistItem` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct WishlistItemBuilder {
     website_id: Option<Uuid>,
@@ -250,49 +289,63 @@ pub struct WishlistItemBuilder {
 }
 
 impl WishlistItemBuilder {
-    /// Set the website_id field (required)
+    /// Set the `website_id` field (required)
+    #[must_use]
     pub fn website_id(mut self, value: Uuid) -> Self {
         self.website_id = Some(value);
         self
     }
 
-    /// Set the visitor_id field (required)
+    /// Set the `visitor_id` field (required)
+    #[must_use]
     pub fn visitor_id(mut self, value: Uuid) -> Self {
         self.visitor_id = Some(value);
         self
     }
 
-    /// Set the portal_user_id field (optional)
+    /// Set the `portal_user_id` field (optional)
+    #[must_use]
     pub fn portal_user_id(mut self, value: Uuid) -> Self {
         self.portal_user_id = Some(value);
         self
     }
 
-    /// Set the item_id field (required)
+    /// Set the `item_id` field (required)
+    #[must_use]
     pub fn item_id(mut self, value: Uuid) -> Self {
         self.item_id = Some(value);
         self
     }
 
-    /// Set the notify_on_stock field (default: `false`)
+    /// Set the `notify_on_stock` field (default: `false`)
+    #[must_use]
     pub fn notify_on_stock(mut self, value: bool) -> Self {
         self.notify_on_stock = Some(value);
         self
     }
 
-    /// Set the contact_email field (optional)
+    /// Set the `contact_email` field (optional)
+    #[must_use]
     pub fn contact_email(mut self, value: String) -> Self {
         self.contact_email = Some(value);
         self
     }
 
-    /// Build the WishlistItem entity
+    /// Build the `WishlistItem` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<WishlistItem, String> {
-        let website_id = self.website_id.ok_or_else(|| "website_id is required".to_string())?;
-        let visitor_id = self.visitor_id.ok_or_else(|| "visitor_id is required".to_string())?;
-        let item_id = self.item_id.ok_or_else(|| "item_id is required".to_string())?;
+        let website_id = self
+            .website_id
+            .ok_or_else(|| "website_id is required".to_string())?;
+        let visitor_id = self
+            .visitor_id
+            .ok_or_else(|| "visitor_id is required".to_string())?;
+        let item_id = self
+            .item_id
+            .ok_or_else(|| "item_id is required".to_string())?;
 
         Ok(WishlistItem {
             id: Uuid::new_v4(),

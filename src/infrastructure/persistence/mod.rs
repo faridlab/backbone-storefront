@@ -4,8 +4,10 @@
 //!
 //! Uses backbone-orm's `DatabaseOperations<T>` trait.
 
-mod cart_repository;
+mod entity_io;
+
 mod cart_line_repository;
+mod cart_repository;
 mod checkout_session_repository;
 mod pickup_location_repository;
 mod product_listing_repository;
@@ -18,8 +20,8 @@ mod wishlist_item_repository;
 // Custom persistence modules
 
 // Re-exports
-pub use cart_repository::CartRepository;
 pub use cart_line_repository::CartLineRepository;
+pub use cart_repository::CartRepository;
 pub use checkout_session_repository::CheckoutSessionRepository;
 pub use pickup_location_repository::PickupLocationRepository;
 pub use product_listing_repository::ProductListingRepository;
@@ -31,9 +33,8 @@ pub use wishlist_item_repository::WishlistItemRepository;
 
 // Re-export backbone-orm types
 pub use backbone_orm::repository::{
-    DatabaseOperations, PostgresRepository,
-    PaginationParams, PaginationInfo, PaginatedResult,
-    FilterParams, FilterCondition, SortParams, SortDirection,
+    DatabaseOperations, FilterCondition, FilterParams, PaginatedResult, PaginationInfo,
+    PaginationParams, PostgresRepository, SortDirection, SortParams,
 };
 
 // Re-export custom persistence types

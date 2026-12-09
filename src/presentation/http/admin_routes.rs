@@ -44,7 +44,6 @@ use crate::application::service::collect_service::{self, LocationPatch};
 use crate::application::service::notifier_port::{
     RecoveryNotifier, StockAlertNotifier, UnwiredRecoveryNotifier, UnwiredStockAlertNotifier,
 };
-use crate::application::service::pricing_service::settings_for_scoped;
 use crate::application::service::recovery_service;
 use crate::application::service::storefront_error::StorefrontError;
 use crate::application::service::wishlist_service;

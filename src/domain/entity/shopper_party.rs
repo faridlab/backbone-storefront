@@ -1,18 +1,26 @@
+use super::AuditMetadata;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
-use super::AuditMetadata;
 
-/// Strongly-typed ID for ShopperParty
+/// Strongly-typed ID for `ShopperParty`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct ShopperPartyId(pub Uuid);
 
 impl ShopperPartyId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for ShopperPartyId {
@@ -29,40 +37,49 @@ impl std::str::FromStr for ShopperPartyId {
 }
 
 impl From<Uuid> for ShopperPartyId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<ShopperPartyId> for Uuid {
-    fn from(id: ShopperPartyId) -> Self { id.0 }
+    fn from(id: ShopperPartyId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for ShopperPartyId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for ShopperPartyId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ShopperParty {
     pub id: Uuid,
     pub company_id: Uuid,
     pub email_normalized: String,
     pub party_id: Uuid,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl ShopperParty {
-    /// Create a builder for ShopperParty
+    /// Create a builder for `ShopperParty`
+    #[must_use]
     pub fn builder() -> ShopperPartyBuilder {
         <ShopperPartyBuilder as Default>::default()
     }
 
-    /// Create a new ShopperParty with required fields
+    /// Create a new `ShopperParty` with required fields
+    #[must_use]
     pub fn new(company_id: Uuid, email_normalized: String, party_id: Uuid) -> Self {
         Self {
             id: Uuid::new_v4(),
@@ -74,55 +91,64 @@ impl ShopperParty {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> ShopperPartyId {
         ShopperPartyId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
-
 
     // ==========================================================
     // Partial Update
@@ -133,19 +159,24 @@ impl ShopperParty {
         for (key, value) in fields {
             match key.as_str() {
                 "company_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.company_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.company_id = v;
+                    }
                 }
                 "email_normalized" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.email_normalized = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.email_normalized = v;
+                    }
                 }
                 "party_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.party_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.party_id = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for ShopperParty {
@@ -165,8 +196,8 @@ impl backbone_core::PersistentEntity for ShopperParty {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -202,10 +233,10 @@ impl backbone_orm::EntityRepoMeta for ShopperParty {
     }
 }
 
-/// Builder for ShopperParty entity
+/// Builder for the `ShopperParty` entity
 ///
-/// Provides a fluent API for constructing ShopperParty instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `ShopperParty` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct ShopperPartyBuilder {
     company_id: Option<Uuid>,
@@ -214,31 +245,42 @@ pub struct ShopperPartyBuilder {
 }
 
 impl ShopperPartyBuilder {
-    /// Set the company_id field (required)
+    /// Set the `company_id` field (required)
+    #[must_use]
     pub fn company_id(mut self, value: Uuid) -> Self {
         self.company_id = Some(value);
         self
     }
 
-    /// Set the email_normalized field (required)
+    /// Set the `email_normalized` field (required)
+    #[must_use]
     pub fn email_normalized(mut self, value: String) -> Self {
         self.email_normalized = Some(value);
         self
     }
 
-    /// Set the party_id field (required)
+    /// Set the `party_id` field (required)
+    #[must_use]
     pub fn party_id(mut self, value: Uuid) -> Self {
         self.party_id = Some(value);
         self
     }
 
-    /// Build the ShopperParty entity
+    /// Build the `ShopperParty` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<ShopperParty, String> {
-        let company_id = self.company_id.ok_or_else(|| "company_id is required".to_string())?;
-        let email_normalized = self.email_normalized.ok_or_else(|| "email_normalized is required".to_string())?;
-        let party_id = self.party_id.ok_or_else(|| "party_id is required".to_string())?;
+        let company_id = self
+            .company_id
+            .ok_or_else(|| "company_id is required".to_string())?;
+        let email_normalized = self
+            .email_normalized
+            .ok_or_else(|| "email_normalized is required".to_string())?;
+        let party_id = self
+            .party_id
+            .ok_or_else(|| "party_id is required".to_string())?;
 
         Ok(ShopperParty {
             id: Uuid::new_v4(),
