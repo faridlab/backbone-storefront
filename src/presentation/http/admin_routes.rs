@@ -330,7 +330,7 @@ async fn listings_upsert(
     // publish/unpublish verbs — a patch attempt is the typed 422 plus
     // the `publish_refused` audit row (the website contract copied).
     if body.is_published.is_some() {
-        let _ = record_audit(
+        if let Err(err) = record_audit(
             &state.pool,
             Some(body.website_id),
             "publish_refused",
@@ -339,7 +339,11 @@ async fn listings_upsert(
             Some(body.item_id),
             Some(json!({ "reason": "is_published is not patchable", "verb": "listing_upsert" })),
         )
-        .await;
+        .await
+        {
+            // The refusal is the answer; a lost audit row must not replace it.
+            tracing::warn!(error = %err, item_id = %body.item_id, "publish_refused audit row not written");
+        }
         return err_response(StorefrontError::FieldNotPatchable {
             field: "is_published".into(),
             verb: "listing_upsert".into(),
@@ -531,8 +535,11 @@ async fn settings_read(
                 .fetch_optional(&mut *tx)
                 .await
                 .map_err(StorefrontError::from);
-                let _ = tx.commit().await;
-                row
+                // A read whose transaction fails to commit is not trusted.
+                match tx.commit().await {
+                    Ok(()) => row,
+                    Err(e) => row.and(Err(StorefrontError::Db(e))),
+                }
             }
         }
     };
