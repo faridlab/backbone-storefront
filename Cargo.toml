@@ -10,6 +10,9 @@ exclude = [".claude/", ".github/", "graphify-out/"]
 [lib]
 path = "src/lib.rs"
 
+[lints.rust]
+unsafe_code = "forbid"
+
 [dependencies]
 # OpenAPI schema derive, only with the `openapi` feature.
 utoipa = { version = "5", optional = true, features = ["chrono", "uuid", "decimal"] }
