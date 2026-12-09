@@ -7,8 +7,8 @@
 pub mod error;
 pub use error::{ServiceError, ServiceResult};
 
-pub mod cart_service;
 pub mod cart_line_service;
+pub mod cart_service;
 pub mod checkout_session_service;
 pub mod pickup_location_service;
 pub mod product_listing_service;
@@ -18,9 +18,8 @@ pub mod shopper_party_service;
 pub mod website_sale_setting_service;
 pub mod wishlist_item_service;
 
-
-pub use cart_service::CartService;
 pub use cart_line_service::CartLineService;
+pub use cart_service::CartService;
 pub use checkout_session_service::CheckoutSessionService;
 pub use pickup_location_service::PickupLocationService;
 pub use product_listing_service::ProductListingService;
@@ -30,8 +29,8 @@ pub use shopper_party_service::ShopperPartyService;
 pub use website_sale_setting_service::WebsiteSaleSettingService;
 pub use wishlist_item_service::WishlistItemService;
 pub mod cart_row_rules;
-pub use cart_row_rules::CartRowRules;
 pub use cart_line_service::CartLineRowRules;
+pub use cart_row_rules::CartRowRules;
 pub use checkout_session_service::CheckoutSessionRowRules;
 pub use pickup_location_service::PickupLocationRowRules;
 pub use product_listing_service::ProductListingRowRules;
@@ -43,6 +42,7 @@ pub use wishlist_item_service::WishlistItemRowRules;
 
 /// A `CartService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_cart_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::CartRepository>,
 ) -> CartService {
@@ -51,6 +51,7 @@ pub fn build_cart_service(
 
 /// A `CartLineService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_cart_line_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::CartLineRepository>,
 ) -> CartLineService {
@@ -59,66 +60,82 @@ pub fn build_cart_line_service(
 
 /// A `CheckoutSessionService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_checkout_session_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::CheckoutSessionRepository>,
 ) -> CheckoutSessionService {
-    CheckoutSessionService::with_repository(repository).with_guard(std::sync::Arc::new(CheckoutSessionRowRules))
+    CheckoutSessionService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(CheckoutSessionRowRules))
 }
 
 /// A `PickupLocationService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_pickup_location_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::PickupLocationRepository>,
 ) -> PickupLocationService {
-    PickupLocationService::with_repository(repository).with_guard(std::sync::Arc::new(PickupLocationRowRules))
+    PickupLocationService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(PickupLocationRowRules))
 }
 
 /// A `ProductListingService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_product_listing_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::ProductListingRepository>,
 ) -> ProductListingService {
-    ProductListingService::with_repository(repository).with_guard(std::sync::Arc::new(ProductListingRowRules))
+    ProductListingService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(ProductListingRowRules))
 }
 
 /// A `ProductPriceService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_product_price_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::ProductPriceRepository>,
 ) -> ProductPriceService {
-    ProductPriceService::with_repository(repository).with_guard(std::sync::Arc::new(ProductPriceRowRules))
+    ProductPriceService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(ProductPriceRowRules))
 }
 
 /// A `RecoveryInviteService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_recovery_invite_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::RecoveryInviteRepository>,
 ) -> RecoveryInviteService {
-    RecoveryInviteService::with_repository(repository).with_guard(std::sync::Arc::new(RecoveryInviteRowRules))
+    RecoveryInviteService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(RecoveryInviteRowRules))
 }
 
 /// A `ShopperPartyService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_shopper_party_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::ShopperPartyRepository>,
 ) -> ShopperPartyService {
-    ShopperPartyService::with_repository(repository).with_guard(std::sync::Arc::new(ShopperPartyRowRules))
+    ShopperPartyService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(ShopperPartyRowRules))
 }
 
 /// A `WebsiteSaleSettingService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_website_sale_setting_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::WebsiteSaleSettingRepository>,
 ) -> WebsiteSaleSettingService {
-    WebsiteSaleSettingService::with_repository(repository).with_guard(std::sync::Arc::new(WebsiteSaleSettingRowRules))
+    WebsiteSaleSettingService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(WebsiteSaleSettingRowRules))
 }
 
 /// A `WishlistItemService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_wishlist_item_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::WishlistItemRepository>,
 ) -> WishlistItemService {
-    WishlistItemService::with_repository(repository).with_guard(std::sync::Arc::new(WishlistItemRowRules))
+    WishlistItemService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(WishlistItemRowRules))
 }
 
 // This directory's extension (hand-written; ADR-0031).

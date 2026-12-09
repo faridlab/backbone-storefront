@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "storefront_cart_state", rename_all = "snake_case")]
 pub enum StorefrontCartState {
+    #[default]
     Open,
     Placed,
     Closed,
@@ -35,13 +34,7 @@ impl FromStr for StorefrontCartState {
             "placed" => Ok(Self::Placed),
             "closed" => Ok(Self::Closed),
             "cancelled" => Ok(Self::Cancelled),
-            _ => Err(format!("Unknown StorefrontCartState variant: {}", s)),
+            _ => Err(format!("Unknown StorefrontCartState variant: {s}")),
         }
-    }
-}
-
-impl Default for StorefrontCartState {
-    fn default() -> Self {
-        Self::Open
     }
 }

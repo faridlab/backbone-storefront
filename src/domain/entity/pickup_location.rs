@@ -1,19 +1,27 @@
-use chrono::{DateTime, Utc};
-use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
-use uuid::Uuid;
-use rust_decimal::Decimal;
 use super::AuditMetadata;
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+use serde::{Deserialize, Serialize};
+use uuid::Uuid;
 
-/// Strongly-typed ID for PickupLocation
+/// Strongly-typed ID for `PickupLocation`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct PickupLocationId(pub Uuid);
 
 impl PickupLocationId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for PickupLocationId {
@@ -30,23 +38,31 @@ impl std::str::FromStr for PickupLocationId {
 }
 
 impl From<Uuid> for PickupLocationId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<PickupLocationId> for Uuid {
-    fn from(id: PickupLocationId) -> Self { id.0 }
+    fn from(id: PickupLocationId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for PickupLocationId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for PickupLocationId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PickupLocation {
     pub id: Uuid,
     pub website_id: Uuid,
@@ -61,17 +77,18 @@ pub struct PickupLocation {
     pub opening_hours: Option<serde_json::Value>,
     pub is_active: bool,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl PickupLocation {
-    /// Create a builder for PickupLocation
+    /// Create a builder for `PickupLocation`
+    #[must_use]
     pub fn builder() -> PickupLocationBuilder {
         <PickupLocationBuilder as Default>::default()
     }
 
-    /// Create a new PickupLocation with required fields
+    /// Create a new `PickupLocation` with required fields
+    #[must_use]
     pub fn new(website_id: Uuid, name: String, country: String, is_active: bool) -> Self {
         Self {
             id: Uuid::new_v4(),
@@ -91,97 +108,113 @@ impl PickupLocation {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> PickupLocationId {
         PickupLocationId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the warehouse_id field (chainable)
+    /// Set the `warehouse_id` field (chainable)
+    #[must_use]
     pub fn with_warehouse_id(mut self, value: Uuid) -> Self {
         self.warehouse_id = Some(value);
         self
     }
 
-    /// Set the address_line1 field (chainable)
+    /// Set the `address_line1` field (chainable)
+    #[must_use]
     pub fn with_address_line1(mut self, value: String) -> Self {
         self.address_line1 = Some(value);
         self
     }
 
-    /// Set the city field (chainable)
+    /// Set the `city` field (chainable)
+    #[must_use]
     pub fn with_city(mut self, value: String) -> Self {
         self.city = Some(value);
         self
     }
 
-    /// Set the postal_code field (chainable)
+    /// Set the `postal_code` field (chainable)
+    #[must_use]
     pub fn with_postal_code(mut self, value: String) -> Self {
         self.postal_code = Some(value);
         self
     }
 
-    /// Set the latitude field (chainable)
+    /// Set the `latitude` field (chainable)
+    #[must_use]
     pub fn with_latitude(mut self, value: Decimal) -> Self {
         self.latitude = Some(value);
         self
     }
 
-    /// Set the longitude field (chainable)
+    /// Set the `longitude` field (chainable)
+    #[must_use]
     pub fn with_longitude(mut self, value: Decimal) -> Self {
         self.longitude = Some(value);
         self
     }
 
-    /// Set the opening_hours field (chainable)
+    /// Set the `opening_hours` field (chainable)
+    #[must_use]
     pub fn with_opening_hours(mut self, value: serde_json::Value) -> Self {
         self.opening_hours = Some(value);
         self
@@ -196,43 +229,64 @@ impl PickupLocation {
         for (key, value) in fields {
             match key.as_str() {
                 "website_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.website_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.website_id = v;
+                    }
                 }
                 "warehouse_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.warehouse_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.warehouse_id = v;
+                    }
                 }
                 "name" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.name = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.name = v;
+                    }
                 }
                 "address_line1" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.address_line1 = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.address_line1 = v;
+                    }
                 }
                 "city" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.city = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.city = v;
+                    }
                 }
                 "postal_code" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.postal_code = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.postal_code = v;
+                    }
                 }
                 "country" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.country = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.country = v;
+                    }
                 }
                 "latitude" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.latitude = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.latitude = v;
+                    }
                 }
                 "longitude" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.longitude = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.longitude = v;
+                    }
                 }
                 "opening_hours" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.opening_hours = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.opening_hours = v;
+                    }
                 }
                 "is_active" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.is_active = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.is_active = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for PickupLocation {
@@ -252,8 +306,8 @@ impl backbone_core::PersistentEntity for PickupLocation {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -289,10 +343,10 @@ impl backbone_orm::EntityRepoMeta for PickupLocation {
     }
 }
 
-/// Builder for PickupLocation entity
+/// Builder for the `PickupLocation` entity
 ///
-/// Provides a fluent API for constructing PickupLocation instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `PickupLocation` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct PickupLocationBuilder {
     website_id: Option<Uuid>,
@@ -309,79 +363,96 @@ pub struct PickupLocationBuilder {
 }
 
 impl PickupLocationBuilder {
-    /// Set the website_id field (required)
+    /// Set the `website_id` field (required)
+    #[must_use]
     pub fn website_id(mut self, value: Uuid) -> Self {
         self.website_id = Some(value);
         self
     }
 
-    /// Set the warehouse_id field (optional)
+    /// Set the `warehouse_id` field (optional)
+    #[must_use]
     pub fn warehouse_id(mut self, value: Uuid) -> Self {
         self.warehouse_id = Some(value);
         self
     }
 
-    /// Set the name field (required)
+    /// Set the `name` field (required)
+    #[must_use]
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
 
-    /// Set the address_line1 field (optional)
+    /// Set the `address_line1` field (optional)
+    #[must_use]
     pub fn address_line1(mut self, value: String) -> Self {
         self.address_line1 = Some(value);
         self
     }
 
-    /// Set the city field (optional)
+    /// Set the `city` field (optional)
+    #[must_use]
     pub fn city(mut self, value: String) -> Self {
         self.city = Some(value);
         self
     }
 
-    /// Set the postal_code field (optional)
+    /// Set the `postal_code` field (optional)
+    #[must_use]
     pub fn postal_code(mut self, value: String) -> Self {
         self.postal_code = Some(value);
         self
     }
 
-    /// Set the country field (required)
+    /// Set the `country` field (required)
+    #[must_use]
     pub fn country(mut self, value: String) -> Self {
         self.country = Some(value);
         self
     }
 
-    /// Set the latitude field (optional)
+    /// Set the `latitude` field (optional)
+    #[must_use]
     pub fn latitude(mut self, value: Decimal) -> Self {
         self.latitude = Some(value);
         self
     }
 
-    /// Set the longitude field (optional)
+    /// Set the `longitude` field (optional)
+    #[must_use]
     pub fn longitude(mut self, value: Decimal) -> Self {
         self.longitude = Some(value);
         self
     }
 
-    /// Set the opening_hours field (optional)
+    /// Set the `opening_hours` field (optional)
+    #[must_use]
     pub fn opening_hours(mut self, value: serde_json::Value) -> Self {
         self.opening_hours = Some(value);
         self
     }
 
-    /// Set the is_active field (default: `true`)
+    /// Set the `is_active` field (default: `true`)
+    #[must_use]
     pub fn is_active(mut self, value: bool) -> Self {
         self.is_active = Some(value);
         self
     }
 
-    /// Build the PickupLocation entity
+    /// Build the `PickupLocation` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<PickupLocation, String> {
-        let website_id = self.website_id.ok_or_else(|| "website_id is required".to_string())?;
+        let website_id = self
+            .website_id
+            .ok_or_else(|| "website_id is required".to_string())?;
         let name = self.name.ok_or_else(|| "name is required".to_string())?;
-        let country = self.country.ok_or_else(|| "country is required".to_string())?;
+        let country = self
+            .country
+            .ok_or_else(|| "country is required".to_string())?;
 
         Ok(PickupLocation {
             id: Uuid::new_v4(),

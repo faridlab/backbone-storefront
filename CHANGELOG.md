@@ -4,6 +4,21 @@ All notable changes to this module are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as Cargo reads it.
 
+## [0.14.0] - 2026-12-10
+
+### Changed
+
+- Regenerated with metaphor-schema 0.45.1. The generated public API changed, hence the minor
+  release:
+  - `Entity::new` takes the current time, and builders build with `build_at(now)`.
+  - The row mapping and the enums' Postgres types moved out of `domain` into
+    `infrastructure::persistence::entity_io`.
+  - Generated handlers answer 503 `unavailable` when the database is unreachable, instead of 500.
+  - A model's write guard refuses a row it cannot serialise with `row_unreadable`.
+- Requires backbone-core and backbone-orm 3.21 (the first release with
+  `RepositoryError::Unavailable`), backbone-auditlog 0.9, backbone-selling 0.23,
+  backbone-website 0.16, backbone-portal 0.14 and backbone-payment-gateway 0.12.
+
 ## [0.13.0] - 2026-12-09
 
 Releases between 0.2.76 and 0.12.0 are described in their release commits.

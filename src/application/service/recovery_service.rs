@@ -21,7 +21,7 @@ use uuid::Uuid;
 
 use backbone_orm::company_scope;
 
-use super::audit::{record_audit, record_audit_on_pool, ActorRef};
+use super::audit::{record_audit_on_pool, ActorRef};
 use super::notifier_port::{RecoveryMessage, RecoveryNotifier};
 use super::pricing_service::settings_for_scoped;
 use super::storefront_error::StorefrontError;

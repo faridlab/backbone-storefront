@@ -30,7 +30,7 @@ use backbone_orm::org_scope::{self, OrgScope};
 use super::audit::{record_audit, record_audit_on_pool, ActorRef};
 use super::catalog_read_port::CatalogReadPort;
 use super::party_write_port::PartyWritePort;
-use super::pricing_service::{settings_for_scoped, SaleSettingsRow};
+use super::pricing_service::SaleSettingsRow;
 use super::storefront_error::StorefrontError;
 use crate::infrastructure::persistence::relay_ambient_scope;
 

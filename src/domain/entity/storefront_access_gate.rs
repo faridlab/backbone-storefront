@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "storefront_access_gate", rename_all = "snake_case")]
 pub enum StorefrontAccessGate {
+    #[default]
     Open,
     MembersOnly,
 }
@@ -29,13 +28,7 @@ impl FromStr for StorefrontAccessGate {
         match s.to_lowercase().as_str() {
             "open" => Ok(Self::Open),
             "members_only" => Ok(Self::MembersOnly),
-            _ => Err(format!("Unknown StorefrontAccessGate variant: {}", s)),
+            _ => Err(format!("Unknown StorefrontAccessGate variant: {s}")),
         }
-    }
-}
-
-impl Default for StorefrontAccessGate {
-    fn default() -> Self {
-        Self::Open
     }
 }

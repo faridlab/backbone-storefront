@@ -1,19 +1,27 @@
-use chrono::{DateTime, Utc};
-use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
-use uuid::Uuid;
-use rust_decimal::Decimal;
 use super::AuditMetadata;
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+use serde::{Deserialize, Serialize};
+use uuid::Uuid;
 
-/// Strongly-typed ID for CartLine
+/// Strongly-typed ID for `CartLine`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct CartLineId(pub Uuid);
 
 impl CartLineId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for CartLineId {
@@ -30,40 +38,49 @@ impl std::str::FromStr for CartLineId {
 }
 
 impl From<Uuid> for CartLineId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<CartLineId> for Uuid {
-    fn from(id: CartLineId) -> Self { id.0 }
+    fn from(id: CartLineId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for CartLineId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for CartLineId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CartLine {
     pub id: Uuid,
     pub cart_id: Uuid,
     pub item_id: Uuid,
     pub quantity: Decimal,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl CartLine {
-    /// Create a builder for CartLine
+    /// Create a builder for `CartLine`
+    #[must_use]
     pub fn builder() -> CartLineBuilder {
         <CartLineBuilder as Default>::default()
     }
 
-    /// Create a new CartLine with required fields
+    /// Create a new `CartLine` with required fields
+    #[must_use]
     pub fn new(cart_id: Uuid, item_id: Uuid, quantity: Decimal) -> Self {
         Self {
             id: Uuid::new_v4(),
@@ -75,55 +92,64 @@ impl CartLine {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> CartLineId {
         CartLineId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
-
 
     // ==========================================================
     // Partial Update
@@ -134,19 +160,24 @@ impl CartLine {
         for (key, value) in fields {
             match key.as_str() {
                 "cart_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.cart_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.cart_id = v;
+                    }
                 }
                 "item_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.item_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.item_id = v;
+                    }
                 }
                 "quantity" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.quantity = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.quantity = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for CartLine {
@@ -163,17 +194,19 @@ impl super::Entity for CartLine {
 
 impl backbone_core::PersistentEntity for CartLine {
     fn references() -> &'static [backbone_core::Reference] {
-        const REFERENCES: &[backbone_core::Reference] = &[
-            backbone_core::Reference::new("cart_id", "storefront.carts", "id"),
-        ];
+        const REFERENCES: &[backbone_core::Reference] = &[backbone_core::Reference::new(
+            "cart_id",
+            "storefront.carts",
+            "id",
+        )];
         REFERENCES
     }
     fn entity_id(&self) -> String {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -212,10 +245,10 @@ impl backbone_orm::EntityRepoMeta for CartLine {
     }
 }
 
-/// Builder for CartLine entity
+/// Builder for the `CartLine` entity
 ///
-/// Provides a fluent API for constructing CartLine instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `CartLine` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct CartLineBuilder {
     cart_id: Option<Uuid>,
@@ -224,31 +257,42 @@ pub struct CartLineBuilder {
 }
 
 impl CartLineBuilder {
-    /// Set the cart_id field (required)
+    /// Set the `cart_id` field (required)
+    #[must_use]
     pub fn cart_id(mut self, value: Uuid) -> Self {
         self.cart_id = Some(value);
         self
     }
 
-    /// Set the item_id field (required)
+    /// Set the `item_id` field (required)
+    #[must_use]
     pub fn item_id(mut self, value: Uuid) -> Self {
         self.item_id = Some(value);
         self
     }
 
-    /// Set the quantity field (required)
+    /// Set the `quantity` field (required)
+    #[must_use]
     pub fn quantity(mut self, value: Decimal) -> Self {
         self.quantity = Some(value);
         self
     }
 
-    /// Build the CartLine entity
+    /// Build the `CartLine` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<CartLine, String> {
-        let cart_id = self.cart_id.ok_or_else(|| "cart_id is required".to_string())?;
-        let item_id = self.item_id.ok_or_else(|| "item_id is required".to_string())?;
-        let quantity = self.quantity.ok_or_else(|| "quantity is required".to_string())?;
+        let cart_id = self
+            .cart_id
+            .ok_or_else(|| "cart_id is required".to_string())?;
+        let item_id = self
+            .item_id
+            .ok_or_else(|| "item_id is required".to_string())?;
+        let quantity = self
+            .quantity
+            .ok_or_else(|| "quantity is required".to_string())?;
 
         Ok(CartLine {
             id: Uuid::new_v4(),

@@ -1,20 +1,28 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
 
-use super::StorefrontAccessGate;
 use super::AuditMetadata;
+use super::StorefrontAccessGate;
 
-/// Strongly-typed ID for WebsiteSaleSetting
+/// Strongly-typed ID for `WebsiteSaleSetting`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct WebsiteSaleSettingId(pub Uuid);
 
 impl WebsiteSaleSettingId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for WebsiteSaleSettingId {
@@ -31,23 +39,31 @@ impl std::str::FromStr for WebsiteSaleSettingId {
 }
 
 impl From<Uuid> for WebsiteSaleSettingId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<WebsiteSaleSettingId> for Uuid {
-    fn from(id: WebsiteSaleSettingId) -> Self { id.0 }
+    fn from(id: WebsiteSaleSettingId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for WebsiteSaleSettingId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for WebsiteSaleSettingId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WebsiteSaleSetting {
     pub id: Uuid,
     pub website_id: Uuid,
@@ -57,17 +73,18 @@ pub struct WebsiteSaleSetting {
     pub recovery_template_ref: Option<String>,
     pub display_warehouse_id: Option<Uuid>,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl WebsiteSaleSetting {
-    /// Create a builder for WebsiteSaleSetting
+    /// Create a builder for `WebsiteSaleSetting`
+    #[must_use]
     pub fn builder() -> WebsiteSaleSettingBuilder {
         <WebsiteSaleSettingBuilder as Default>::default()
     }
 
-    /// Create a new WebsiteSaleSetting with required fields
+    /// Create a new `WebsiteSaleSetting` with required fields
+    #[must_use]
     pub fn new(website_id: Uuid, access_gate: StorefrontAccessGate, guest_party_id: Uuid) -> Self {
         Self {
             id: Uuid::new_v4(),
@@ -82,73 +99,85 @@ impl WebsiteSaleSetting {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> WebsiteSaleSettingId {
         WebsiteSaleSettingId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the default_customer_group_id field (chainable)
+    /// Set the `default_customer_group_id` field (chainable)
+    #[must_use]
     pub fn with_default_customer_group_id(mut self, value: Uuid) -> Self {
         self.default_customer_group_id = Some(value);
         self
     }
 
-    /// Set the recovery_template_ref field (chainable)
+    /// Set the `recovery_template_ref` field (chainable)
+    #[must_use]
     pub fn with_recovery_template_ref(mut self, value: String) -> Self {
         self.recovery_template_ref = Some(value);
         self
     }
 
-    /// Set the display_warehouse_id field (chainable)
+    /// Set the `display_warehouse_id` field (chainable)
+    #[must_use]
     pub fn with_display_warehouse_id(mut self, value: Uuid) -> Self {
         self.display_warehouse_id = Some(value);
         self
@@ -163,28 +192,39 @@ impl WebsiteSaleSetting {
         for (key, value) in fields {
             match key.as_str() {
                 "website_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.website_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.website_id = v;
+                    }
                 }
                 "access_gate" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.access_gate = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.access_gate = v;
+                    }
                 }
                 "default_customer_group_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.default_customer_group_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.default_customer_group_id = v;
+                    }
                 }
                 "guest_party_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.guest_party_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.guest_party_id = v;
+                    }
                 }
                 "recovery_template_ref" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.recovery_template_ref = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.recovery_template_ref = v;
+                    }
                 }
                 "display_warehouse_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.display_warehouse_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.display_warehouse_id = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for WebsiteSaleSetting {
@@ -204,8 +244,8 @@ impl backbone_core::PersistentEntity for WebsiteSaleSetting {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -236,7 +276,10 @@ impl backbone_orm::EntityRepoMeta for WebsiteSaleSetting {
         m.insert("default_customer_group_id".to_string(), "uuid".to_string());
         m.insert("guest_party_id".to_string(), "uuid".to_string());
         m.insert("display_warehouse_id".to_string(), "uuid".to_string());
-        m.insert("access_gate".to_string(), "storefront_access_gate".to_string());
+        m.insert(
+            "access_gate".to_string(),
+            "storefront_access_gate".to_string(),
+        );
         m
     }
     fn search_fields() -> &'static [&'static str] {
@@ -244,10 +287,10 @@ impl backbone_orm::EntityRepoMeta for WebsiteSaleSetting {
     }
 }
 
-/// Builder for WebsiteSaleSetting entity
+/// Builder for the `WebsiteSaleSetting` entity
 ///
-/// Provides a fluent API for constructing WebsiteSaleSetting instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `WebsiteSaleSetting` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct WebsiteSaleSettingBuilder {
     website_id: Option<Uuid>,
@@ -259,48 +302,60 @@ pub struct WebsiteSaleSettingBuilder {
 }
 
 impl WebsiteSaleSettingBuilder {
-    /// Set the website_id field (required)
+    /// Set the `website_id` field (required)
+    #[must_use]
     pub fn website_id(mut self, value: Uuid) -> Self {
         self.website_id = Some(value);
         self
     }
 
-    /// Set the access_gate field (default: `StorefrontAccessGate::default()`)
+    /// Set the `access_gate` field (default: `StorefrontAccessGate::default()`)
+    #[must_use]
     pub fn access_gate(mut self, value: StorefrontAccessGate) -> Self {
         self.access_gate = Some(value);
         self
     }
 
-    /// Set the default_customer_group_id field (optional)
+    /// Set the `default_customer_group_id` field (optional)
+    #[must_use]
     pub fn default_customer_group_id(mut self, value: Uuid) -> Self {
         self.default_customer_group_id = Some(value);
         self
     }
 
-    /// Set the guest_party_id field (required)
+    /// Set the `guest_party_id` field (required)
+    #[must_use]
     pub fn guest_party_id(mut self, value: Uuid) -> Self {
         self.guest_party_id = Some(value);
         self
     }
 
-    /// Set the recovery_template_ref field (optional)
+    /// Set the `recovery_template_ref` field (optional)
+    #[must_use]
     pub fn recovery_template_ref(mut self, value: String) -> Self {
         self.recovery_template_ref = Some(value);
         self
     }
 
-    /// Set the display_warehouse_id field (optional)
+    /// Set the `display_warehouse_id` field (optional)
+    #[must_use]
     pub fn display_warehouse_id(mut self, value: Uuid) -> Self {
         self.display_warehouse_id = Some(value);
         self
     }
 
-    /// Build the WebsiteSaleSetting entity
+    /// Build the `WebsiteSaleSetting` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<WebsiteSaleSetting, String> {
-        let website_id = self.website_id.ok_or_else(|| "website_id is required".to_string())?;
-        let guest_party_id = self.guest_party_id.ok_or_else(|| "guest_party_id is required".to_string())?;
+        let website_id = self
+            .website_id
+            .ok_or_else(|| "website_id is required".to_string())?;
+        let guest_party_id = self
+            .guest_party_id
+            .ok_or_else(|| "guest_party_id is required".to_string())?;
 
         Ok(WebsiteSaleSetting {
             id: Uuid::new_v4(),
