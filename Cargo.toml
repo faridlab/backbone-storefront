@@ -1,6 +1,6 @@
 [package]
 name = "backbone-storefront"
-version = "0.14.0"
+version = "0.14.1"
 edition = "2021"
 description = "Server-authoritative eCommerce core: identity-bound carts, per-website listings and prices, locked checkout through the payment gateway, Click & Collect, wishlists, comparisons and back-in-stock requests"
 license = "MIT OR Apache-2.0"

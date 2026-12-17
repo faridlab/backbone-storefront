@@ -4,6 +4,17 @@ All notable changes to this module are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as Cargo reads it.
 
+## [0.14.1] - 2026-12-17
+
+### Fixed
+
+- Placing a checkout no longer builds a 32 KiB future. The order mint, the free arm's confirm and
+  the gateway transaction insert run in one scoped block whose state held those services' futures
+  inline (the gateway insert alone is about 10 KiB), so every handler that placed a checkout carried
+  the whole block on its stack. The block is now boxed: the place verbs' future is a few KiB, so
+  a deep call chain or a small worker stack no longer risks a stack overflow. The probe suite
+  aborted with a stack overflow at the default 2 MiB test-thread stack; it now passes there.
+
 ## [0.14.0] - 2026-12-10
 
 ### Changed
