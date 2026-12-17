@@ -749,7 +749,10 @@ async fn place_with_lane(
     ) = org_scope::with_org_request_scope(
         &deps.pool,
         OrgScope::for_company_unit(company_id),
-        async {
+        // Boxed: the block holds the substrate services' futures (the gateway
+        // insert alone is about 10 KiB), which inline here would make this
+        // future, and every handler and probe that awaits it, tens of KiB.
+        Box::pin(async {
         let checkout_id = Uuid::new_v4();
         let order_number = format!("STF-{checkout_id}");
         let order_lines: Vec<CartOrderLine> = priced
@@ -885,7 +888,8 @@ async fn place_with_lane(
             amount_total,
             arms,
         ))
-    })
+    }),
+    )
     .await
     .map_err(StorefrontError::from)??;
 
