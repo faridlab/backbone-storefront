@@ -4,6 +4,13 @@ All notable changes to this module are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as Cargo reads it.
 
+## [0.15.0] - 2026-12-31
+
+### Changed
+
+- Requires backbone-portal 0.15 and backbone-website 0.17, which build on backbone-sapiens 0.22. The
+  public API names types of both, hence the minor release; nothing else changed.
+
 ## [0.14.1] - 2026-12-17
 
 ### Fixed
