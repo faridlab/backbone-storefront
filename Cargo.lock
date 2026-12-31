@@ -447,9 +447,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-portal"
-version = "0.14.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb82d8e54799f4fb2ff5426744cae6f2cd7503928db0ac4cc450be43902c9f87"
+checksum = "c0b49b5736ee4f2154d0efddbce2e27972592788c8dee0660788438b71990d2e"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -502,9 +502,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-sapiens"
-version = "0.21.0"
+version = "0.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "76ec675027c3170303cb834d93b9367fb50aa0b33be651cc15f10e6fac5dbfad"
+checksum = "0fa2d81831d9f3477fc47172750cb77108c3c84e732bfa838499aae8476df536"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -590,7 +590,7 @@ dependencies = [
 
 [[package]]
 name = "backbone-storefront"
-version = "0.14.1"
+version = "0.15.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -628,9 +628,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-website"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "92acc8c9e885129f7a8c83ed3513b9edbe0c6f2c3a0277986d290af14971372d"
+checksum = "6e8f3a2da643bb8a062d24684dca587c7b7d203e685da9c12548acccbc3c351f"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -817,7 +817,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "117725a109d387c937a1533ce01b450cbde6b88abceea8473c4d7a85853cda3c"
 dependencies = [
  "lazy_static",
- "windows-sys 0.48.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1096,7 +1096,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2568,7 +2568,7 @@ dependencies = [
  "quinn-udp",
  "rustc-hash",
  "rustls",
- "socket2 0.5.10",
+ "socket2 0.6.5",
  "thiserror 2.0.21",
  "tokio",
  "tracing",
@@ -2606,9 +2606,9 @@ dependencies = [
  "cfg_aliases",
  "libc",
  "once_cell",
- "socket2 0.5.10",
+ "socket2 0.6.5",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2903,7 +2903,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3536,10 +3536,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
